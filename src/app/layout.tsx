@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces } from "next/font/google";
+import { MESSAGES } from "@/lib/i18n";
+import { legalSite } from "@/lib/legal";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -13,10 +15,20 @@ const description =
   "Für Teams, die sich gegenseitig Feedback geben: Tandem teilt die Feedback-Partner ein – Runde für Runde, ohne dass sich ein Paar wiederholt.";
 
 export const metadata: Metadata = {
-  title: "Tandem",
+  metadataBase: new URL(legalSite.url),
+  title: MESSAGES.de.pageTitle,
   description,
   applicationName: "Tandem",
-  openGraph: { title: "Tandem – Feedback-Partner einteilen", description, type: "website", locale: "de_DE" },
+  openGraph: {
+    siteName: "Tandem",
+    title: MESSAGES.de.pageTitle,
+    description,
+    type: "website",
+    locale: "de_DE",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Tandem – Jede Runde ein neues Gegenüber." }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, "max-image-preview": "large" },
 };
 
 export const viewport: Viewport = {

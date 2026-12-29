@@ -62,6 +62,8 @@ type Plural = (n: number) => string;
 
 const de = {
   appName: "Tandem",
+  /** Title of the browser tab and in search results. */
+  pageTitle: "Tandem – Feedback-Partner einteilen",
   headline: "Jede Runde ein neues Gegenüber.",
   subtitle: "Für Teams, die sich gegenseitig Feedback geben: Tandem teilt die Feedback-Partner ein – ohne dass sich ein Paar wiederholt.",
 
@@ -213,6 +215,7 @@ export type Messages = typeof de;
 
 const en: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – Assign Feedback Partners in Your Team",
   headline: "Someone new every round.",
   subtitle: "For teams that give each other feedback: Tandem assigns the feedback partners – and never repeats a pair.",
 
@@ -352,6 +355,7 @@ const en: Messages = {
 
 const fr: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – Former des binômes de feedback",
   headline: "Un nouveau binôme à chaque tour.",
   subtitle: "Pour les équipes qui échangent des feedbacks : Tandem attribue les partenaires – sans jamais répéter un binôme.",
 
@@ -491,6 +495,7 @@ const fr: Messages = {
 
 const es: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – Asignar parejas de feedback",
   headline: "Alguien nuevo en cada ronda.",
   subtitle: "Para equipos que se dan feedback mutuamente: Tandem asigna las parejas sin repetir ninguna.",
 
@@ -630,6 +635,7 @@ const es: Messages = {
 
 const it: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – Assegnare i partner di feedback",
   headline: "A ogni turno, qualcuno di nuovo.",
   subtitle: "Per i team che si danno feedback a vicenda: Tandem assegna i partner di feedback – e non ripete mai una coppia.",
 
@@ -769,6 +775,7 @@ const it: Messages = {
 
 const ptBR: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – Formar duplas de feedback",
   headline: "Alguém novo a cada rodada.",
   subtitle: "Para equipes que trocam feedback: o Tandem forma as duplas de feedback – e nunca repete uma dupla.",
 
@@ -908,6 +915,7 @@ const ptBR: Messages = {
 
 const nl: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – Feedbackpartners indelen",
   headline: "Elke ronde iemand anders.",
   subtitle: "Voor teams die elkaar feedback geven: Tandem deelt de feedbackpartners in – en herhaalt nooit een duo.",
 
@@ -1047,6 +1055,7 @@ const nl: Messages = {
 
 const ja: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – フィードバックのペアを決める",
   headline: "毎ラウンド、新しい相手と。",
   subtitle: "フィードバックし合うチームのために。Tandemがフィードバックのペアを決め、同じペアは二度と組みません。",
 
@@ -1185,6 +1194,7 @@ const ja: Messages = {
 
 const ko: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – 피드백 파트너 정하기",
   headline: "라운드마다 새로운 사람과.",
   subtitle: "서로 피드백을 주고받는 팀을 위해: Tandem이 피드백 파트너를 정해 주고, 같은 짝은 절대 반복하지 않아요.",
 
@@ -1323,6 +1333,7 @@ const ko: Messages = {
 
 const zhHans: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – 分配反馈搭档",
   headline: "每一轮，都换个新搭档。",
   subtitle: "适合互相给反馈的团队：Tandem 为你们分配反馈搭档，而且绝不重复同一对。",
 
@@ -1461,6 +1472,7 @@ const zhHans: Messages = {
 
 const ru: Messages = {
   appName: "Tandem",
+  pageTitle: "Tandem – распределение партнёров по фидбэку",
   headline: "Каждый раунд — новый собеседник.",
   subtitle: "Для команд, которые дают друг другу обратную связь: Tandem распределяет партнёров по фидбэку — и ни одна пара не повторяется.",
 
