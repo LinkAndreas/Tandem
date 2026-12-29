@@ -43,13 +43,26 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
     root.lang = settings.locale;
     if (settings.theme === "system") delete root.dataset.theme;
     else root.dataset.theme = settings.theme;
-    document.title = t.appName;
     try {
       window.localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
     } catch {
       // Persisting is a convenience only.
     }
   }, [settings, t]);
+
+  // Title and description in the visitor's language. Next.js writes the static German ones again when
+  // it hydrates the head, which can happen after this effect, so keep watching.
+  useEffect(() => {
+    const apply = () => {
+      if (document.title !== t.pageTitle) document.title = t.pageTitle;
+      const description = document.querySelector('meta[name="description"]');
+      if (description && description.getAttribute("content") !== t.subtitle) description.setAttribute("content", t.subtitle);
+    };
+    apply();
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [t]);
 
   return (
     <SettingsContext.Provider
