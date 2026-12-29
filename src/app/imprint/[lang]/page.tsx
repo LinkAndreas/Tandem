@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import LegalDocumentPage from "@/components/legal/LegalDocumentPage";
 import { notFound } from "next/navigation";
-import { LOCALE_URL_CODES, LOCALES, MESSAGES, localeFromUrlCode, type Locale } from "@/lib/i18n";
+import { DEFAULT_LOCALE, LOCALE_URL_CODES, LOCALES, MESSAGES, localeFromUrlCode, type Locale } from "@/lib/i18n";
 import { legalPath, legalSite } from "@/lib/legal";
 
 /** `lang` is the URL code of the language (LOCALE_URL_CODES), e.g. pt-br. */
@@ -27,7 +27,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: t.imprintDescription,
     alternates: {
       canonical: `${legalSite.url}${legalPath("imprint", locale)}`,
-      languages: Object.fromEntries(LOCALES.map((code) => [code, `${legalSite.url}${legalPath("imprint", code)}`])),
+      languages: {
+        ...Object.fromEntries(LOCALES.map((code) => [code, `${legalSite.url}${legalPath("imprint", code)}`])),
+        "x-default": `${legalSite.url}${legalPath("imprint", DEFAULT_LOCALE)}`,
+      },
     },
   };
 }
